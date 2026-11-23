@@ -1,6 +1,6 @@
 #define F_CPU 16000000U
 #define BAUD 9600
-#define UBRR_VAL ((F_CPU / 16 / BAUD) - 1) // Tabel 19-1 ATmega328P
+#define UBRR_VAL ((F_CPU / 16 / BAUD) - 1) // Table 19-1 ATmega328P
 
 #include <avr/sfr_defs.h>
 #include <avr/io.h>
@@ -14,7 +14,7 @@
 static void init_uart() {
     UBRR0L = (unsigned char)UBRR_VAL;
     UBRR0H = (unsigned char)((UBRR_VAL >> 8) & 0xf);
-    UCSR0B = _BV(TXEN0); // Enable transmitter
+    UCSR0B = _BV(TXEN0);// | _BV(RXEN0); // Enable transmitter and receiver
 }
 
 static void putc_uart(char c) {
@@ -31,7 +31,7 @@ static void puts_uart(char *str, unsigned int len) {
 }
 
 int main() {
-    char str[] = "hello\r\n";
+    char str[] = "hello world lorem ipsum";
 
     init_uart();
     puts_uart(str, sizeof(str));
