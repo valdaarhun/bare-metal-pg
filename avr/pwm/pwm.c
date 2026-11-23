@@ -5,7 +5,7 @@
 
 int main() {
     /*
-     * Pins 5 and 6 can be used for PWN with Timer0.
+     * Pins 5 and 6 can be used for PWM with Timer0.
      * See Fig.1-1 of ATmega328P's data sheet and
      * Arduino UNO3 pinout schematic.
      */
