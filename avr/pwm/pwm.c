@@ -12,7 +12,7 @@ int main() {
     // Configure Timer0
     TCCR0A |= _BV(COM0A1) | _BV(WGM01) | _BV(WGM00); // Set fast-PWM and set pin 6 to low on compare match
     TCCR0B |= _BV(CS02); // Prescalar = 256
-    OCR0A = 32; // Compare value set to 63 (approx. 12.5% duty cycle)
+    OCR0A = 32; // Compare value set to 32 (approx. 12.5% duty cycle)
 
     // Set up pin 6
     DDRD |= _BV(DDD6); // Pin 6 is OC0A
